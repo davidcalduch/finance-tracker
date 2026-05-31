@@ -1,0 +1,23 @@
+<mat-card class="stat-card" [ngClass]="color">
+  <mat-card-content>
+    <div class="stat-card-header">
+      <div class="stat-card-info">
+        <span class="stat-card-title">{{ title }}</span>
+        <div class="stat-card-value">
+          {{ formatValue(value) }}
+        </div>
+      </div>
+
+      <div class="stat-card-icon">
+        <mat-icon [attr.fontIcon]="icon"></mat-icon>
+      </div>
+    </div>
+
+    <div class="stat-card-footer" *ngIf="trend !== undefined">
+      <div class="stat-trend" [ngClass]="trendClass">
+        <mat-icon [attr.fontIcon]="trendIcon"></mat-icon>
+        <span>{{ getAbsoluteTrend() }}%</span>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

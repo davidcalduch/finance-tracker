@@ -1,0 +1,41 @@
+<div class="transactions-container">
+  <div class="transactions-header">
+    <div class="transactions-title-group">
+      <h1 class="transactions-title">Transactions</h1>
+
+      <p class="transactions-description">
+        Manage and review all your income and expense activity.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        mat-stroked-button
+        class="action-button"
+        (click)="onExport()">
+
+        <mat-icon>download</mat-icon>
+
+        <span>Export</span>
+      </button>
+
+      <button
+        mat-flat-button
+        color="primary"
+        class="add-button"
+        (click)="onAddTransaction()">
+
+        <mat-icon>add</mat-icon>
+
+        <span>Add Transaction</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="transactions-table-section">
+    <app-transaction-table
+      [transactions]="transactions"
+      (transactionClick)="onTransactionClick($event)">
+    </app-transaction-table>
+  </section>
+</div>

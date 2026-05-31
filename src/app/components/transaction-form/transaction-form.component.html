@@ -1,0 +1,124 @@
+<div class="transaction-form-container">
+  <form
+    class="transaction-form"
+    [formGroup]="transactionForm"
+    (ngSubmit)="onSubmit()">
+
+    <div class="form-grid">
+      <!-- Type -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Transaction Type</mat-label>
+
+        <mat-icon matPrefix>swap_horiz</mat-icon>
+
+        <mat-select formControlName="type">
+          <mat-option value="income">Income</mat-option>
+          <mat-option value="expense">Expense</mat-option>
+        </mat-select>
+
+        <mat-error>{{ getErrorMessage('type') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Amount -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Amount</mat-label>
+
+        <mat-icon matPrefix>attach_money</mat-icon>
+
+        <input
+          matInput
+          type="number"
+          formControlName="amount"
+          placeholder="0.00"
+          step="0.01"
+          min="0.01" />
+
+        <mat-error>{{ getErrorMessage('amount') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Category -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Category</mat-label>
+
+        <mat-icon matPrefix>category</mat-icon>
+
+        <mat-select formControlName="category">
+          <mat-option
+            *ngFor="let category of categories"
+            [value]="category">
+            {{ category }}
+          </mat-option>
+        </mat-select>
+
+        <mat-error>{{ getErrorMessage('category') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Date -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Date</mat-label>
+
+        <mat-icon matPrefix>calendar_today</mat-icon>
+
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="date" />
+
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker">
+        </mat-datepicker-toggle>
+
+        <mat-datepicker #picker></mat-datepicker>
+
+        <mat-error>{{ getErrorMessage('date') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Description -->
+    <mat-form-field
+      appearance="outline"
+      class="form-field description-field">
+
+      <mat-label>Description</mat-label>
+
+      <mat-icon matPrefix>description</mat-icon>
+
+      <textarea
+        matInput
+        rows="4"
+        maxlength="100"
+        formControlName="description"
+        placeholder="Add a short description">
+      </textarea>
+
+      <mat-hint align="end">
+        {{ transactionForm.get('description')?.value?.length || 0 }}/100
+      </mat-hint>
+
+      <mat-error>{{ getErrorMessage('description') }}</mat-error>
+    </mat-form-field>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        mat-stroked-button
+        class="cancel-button"
+        (click)="onCancel()">
+        <mat-icon>close</mat-icon>
+        <span>Cancel</span>
+      </button>
+
+      <button
+        type="submit"
+        mat-flat-button
+        color="primary"
+        class="submit-button"
+        [disabled]="transactionForm.invalid">
+        <mat-icon>check</mat-icon>
+        <span>{{ transaction ? 'Update' : 'Add' }} Transaction</span>
+      </button>
+    </div>
+  </form>
+</div>

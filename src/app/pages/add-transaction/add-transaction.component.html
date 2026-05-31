@@ -1,0 +1,30 @@
+<div class="add-transaction-container">
+  <div class="page-header">
+    <div class="header-content">
+      <button
+        mat-stroked-button
+        class="back-button"
+        (click)="onFormCancel()">
+
+        <mat-icon>arrow_back</mat-icon>
+
+        <span>Back</span>
+      </button>
+
+      <div class="page-title-group">
+        <h1 class="page-title">Add Transaction</h1>
+
+        <p class="page-description">
+          Track a new income or expense transaction.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-wrapper">
+    <app-transaction-form
+      (formSubmit)="onFormSubmit($event)"
+      (formCancel)="onFormCancel()">
+    </app-transaction-form>
+  </div>
+</div>
